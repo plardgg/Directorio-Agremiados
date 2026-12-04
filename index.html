@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ENERO 2027 - Mar con Brisa</title>
+  <title>ENERO 2027 - Mar Profundo con Brisa Fuerte</title>
   <style>
     * {
       box-sizing: border-box;
@@ -22,7 +22,8 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      background: linear-gradient(180deg, #004d40 0%, #00796b 35%, #00acc1 70%, #26c6da 100%);
+      /* Azul profundo con tonos oceánicos intensos */
+      background: linear-gradient(180deg, #020b1c 0%, #041e42 35%, #073b73 70%, #0b5a9e 100%);
       position: relative;
     }
 
@@ -39,46 +40,49 @@
       font-weight: 900;
       letter-spacing: 0.08em;
       color: #ffffff;
-      text-shadow: 0 8px 25px rgba(0, 40, 35, 0.45);
+      text-shadow: 0 10px 28px rgba(0, 8, 24, 0.75);
       user-select: none;
     }
 
     .frase span {
       display: inline-block;
-      animation: brisaSuave 3s ease-in-out infinite;
+      animation: rafagaFuerte 1.15s ease-in-out infinite;
     }
 
-    .frase span:nth-child(1)  { animation-delay: 0.0s; }
-    .frase span:nth-child(2)  { animation-delay: 0.1s; }
-    .frase span:nth-child(3)  { animation-delay: 0.2s; }
-    .frase span:nth-child(4)  { animation-delay: 0.3s; }
-    .frase span:nth-child(5)  { animation-delay: 0.4s; }
-    .frase span:nth-child(6)  { animation-delay: 0.5s; }
-    .frase span:nth-child(7)  { animation-delay: 0.6s; }
-    .frase span:nth-child(8)  { animation-delay: 0.7s; }
-    .frase span:nth-child(9)  { animation-delay: 0.8s; }
-    .frase span:nth-child(10) { animation-delay: 0.9s; width: 0.35em; }
-    .frase span:nth-child(11) { animation-delay: 1.0s; }
-    .frase span:nth-child(12) { animation-delay: 1.1s; }
-    .frase span:nth-child(13) { animation-delay: 1.2s; }
-    .frase span:nth-child(14) { animation-delay: 1.3s; }
+    /* 10 caracteres en "ENERO 2027": E(1) N(2) E(3) R(4) O(5) _(6) 2(7) 0(8) 2(9) 7(10) */
+    .frase span:nth-child(1)  { animation-delay: 0.00s; }
+    .frase span:nth-child(2)  { animation-delay: 0.06s; }
+    .frase span:nth-child(3)  { animation-delay: 0.12s; }
+    .frase span:nth-child(4)  { animation-delay: 0.18s; }
+    .frase span:nth-child(5)  { animation-delay: 0.24s; }
+    .frase span:nth-child(6)  { animation-delay: 0.30s; width: 0.35em; }
+    .frase span:nth-child(7)  { animation-delay: 0.36s; }
+    .frase span:nth-child(8)  { animation-delay: 0.42s; }
+    .frase span:nth-child(9)  { animation-delay: 0.48s; }
+    .frase span:nth-child(10) { animation-delay: 0.54s; }
 
-    @keyframes brisaSuave {
+    @keyframes rafagaFuerte {
       0%, 100% {
-        transform: translateY(0px) skewX(0deg);
+        transform: translate(0px, 0px) skewX(0deg) rotate(0deg);
+      }
+      25% {
+        transform: translate(6px, -24px) skewX(-16deg) rotate(-6deg);
       }
       50% {
-        transform: translateY(-14px) skewX(-8deg);
+        transform: translate(-5px, 10px) skewX(14deg) rotate(5deg);
+      }
+      75% {
+        transform: translate(4px, -16px) skewX(-11deg) rotate(-4deg);
       }
     }
 
-    /* Capas de olas del mar en la parte inferior */
+    /* Capas de olas rápidas de mar azul profundo */
     .mar {
       position: absolute;
       bottom: 0;
       left: 0;
       width: 100%;
-      height: 36vh;
+      height: 40vh;
       overflow: hidden;
       z-index: 2;
     }
@@ -95,55 +99,61 @@
     }
 
     .ola-1 {
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M0,60 C300,120 450,0 600,60 C750,120 900,0 1200,60 L1200,120 L0,120 Z' fill='rgba(0, 131, 143, 0.55)'/%3E%3C/svg%3E");
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M0,55 C300,120 450,0 600,55 C750,115 900,0 1200,55 L1200,120 L0,120 Z' fill='rgba(3, 27, 62, 0.80)'/%3E%3C/svg%3E");
       background-size: 50% 100%;
-      animation: moverOla 11s linear infinite;
+      animation: moverOlaRapida 4.2s linear infinite, cabeceoOla 1.8s ease-in-out infinite;
       z-index: 1;
     }
 
     .ola-2 {
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M0,45 C250,0 450,110 600,55 C750,0 950,110 1200,45 L1200,120 L0,120 Z' fill='rgba(38, 198, 218, 0.65)'/%3E%3C/svg%3E");
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M0,45 C250,0 450,115 600,50 C750,0 950,115 1200,45 L1200,120 L0,120 Z' fill='rgba(9, 69, 128, 0.82)'/%3E%3C/svg%3E");
       background-size: 50% 88%;
-      animation: moverOlaInversa 8s linear infinite;
+      animation: moverOlaRapidaInversa 3.1s linear infinite, cabeceoOla 1.4s ease-in-out infinite;
       z-index: 2;
     }
 
     .ola-3 {
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M0,70 C200,115 400,20 600,70 C800,120 1000,20 1200,70 L1200,120 L0,120 Z' fill='rgba(128, 222, 234, 0.85)'/%3E%3C/svg%3E");
-      background-size: 50% 72%;
-      animation: moverOla 6s linear infinite;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M0,65 C200,120 400,15 600,65 C800,120 1000,15 1200,65 L1200,120 L0,120 Z' fill='rgba(29, 132, 209, 0.78)'/%3E%3C/svg%3E");
+      background-size: 50% 74%;
+      animation: moverOlaRapida 2.2s linear infinite, cabeceoOla 1.1s ease-in-out infinite;
       z-index: 3;
     }
 
-    /* Líneas sutiles de brisa flotando */
+    /* Ráfagas de viento rápidas */
     .viento {
       position: absolute;
-      height: 2px;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+      height: 2.5px;
+      background: linear-gradient(90deg, transparent, rgba(160, 224, 255, 0.7), transparent);
       border-radius: 50%;
       z-index: 5;
-      animation: pasarViento 5s linear infinite;
+      animation: rafagaViento 2s linear infinite;
     }
 
-    .viento-1 { top: 22%; width: 180px; animation-duration: 4.5s; animation-delay: 0s; }
-    .viento-2 { top: 38%; width: 240px; animation-duration: 6s;   animation-delay: 1.8s; }
-    .viento-3 { top: 52%; width: 150px; animation-duration: 5.2s; animation-delay: 3.1s; }
+    .viento-1 { top: 18%; width: 220px; animation-duration: 1.7s; animation-delay: 0s; }
+    .viento-2 { top: 32%; width: 280px; animation-duration: 2.1s; animation-delay: 0.4s; }
+    .viento-3 { top: 46%; width: 190px; animation-duration: 1.5s; animation-delay: 0.8s; }
+    .viento-4 { top: 58%; width: 250px; animation-duration: 1.9s; animation-delay: 1.2s; }
 
-    @keyframes moverOla {
+    @keyframes moverOlaRapida {
       0%   { transform: translateX(0); }
       100% { transform: translateX(-50%); }
     }
 
-    @keyframes moverOlaInversa {
+    @keyframes moverOlaRapidaInversa {
       0%   { transform: translateX(-50%); }
       100% { transform: translateX(0); }
     }
 
-    @keyframes pasarViento {
-      0%   { left: -260px; opacity: 0; }
-      20%  { opacity: 1; }
-      80%  { opacity: 1; }
-      100% { left: 110%; opacity: 0; }
+    @keyframes cabeceoOla {
+      0%, 100% { height: 96%; }
+      50%      { height: 106%; }
+    }
+
+    @keyframes rafagaViento {
+      0%   { left: -300px; opacity: 0; }
+      15%  { opacity: 1; }
+      85%  { opacity: 1; }
+      100% { left: 115%; opacity: 0; }
     }
   </style>
 </head>
@@ -152,9 +162,19 @@
   <div class="viento viento-1"></div>
   <div class="viento viento-2"></div>
   <div class="viento viento-3"></div>
+  <div class="viento viento-4"></div>
 
   <div class="texto-contenedor">
     <div class="frase">
-      <span>D</span><span>I</span><span>C</span><span>I</span><span>E</span><span>M</span><span>B</span><span>R</span><span>E</span><span> </span><span>2</span><span>0</span><span>2</span><span>7</span>
+      <span>E</span><span>N</span><span>E</span><span>R</span><span>O</span><span> </span><span>2</span><span>0</span><span>2</span><span>7</span>
     </div>
   </div>
+
+  <div class="mar">
+    <div class="ola ola-1"></div>
+    <div class="ola ola-2"></div>
+    <div class="ola ola-3"></div>
+  </div>
+
+</body>
+</html>
