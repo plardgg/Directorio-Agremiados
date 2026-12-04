@@ -3,11 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DICIEMBRE 2027</title>
+  <title>ENERO 2027 - Mar con Brisa</title>
   <style>
-    html, body {
+    * {
+      box-sizing: border-box;
       margin: 0;
       padding: 0;
+    }
+
+    html, body {
       width: 100%;
       height: 100%;
       overflow: hidden;
@@ -18,24 +22,30 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      background: linear-gradient(120deg, #00796b, #00acc1, #26c6da, #00897b);
-      background-size: 300% 300%;
-      animation: fondoBrisa 8s ease-in-out infinite;
+      background: linear-gradient(180deg, #004d40 0%, #00796b 35%, #00acc1 70%, #26c6da 100%);
+      position: relative;
+    }
+
+    .texto-contenedor {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      padding: 20px;
+      margin-bottom: 12vh;
     }
 
     .frase {
-      font-size: clamp(2.2rem, 7vw, 5.5rem);
+      font-size: clamp(2.4rem, 7.5vw, 5.8rem);
       font-weight: 900;
       letter-spacing: 0.08em;
       color: #ffffff;
-      text-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
-      text-align: center;
-      padding: 16px;
+      text-shadow: 0 8px 25px rgba(0, 40, 35, 0.45);
+      user-select: none;
     }
 
     .frase span {
       display: inline-block;
-      animation: brisa 2.6s ease-in-out infinite;
+      animation: brisaSuave 3s ease-in-out infinite;
     }
 
     .frase span:nth-child(1)  { animation-delay: 0.0s; }
@@ -53,24 +63,98 @@
     .frase span:nth-child(13) { animation-delay: 1.2s; }
     .frase span:nth-child(14) { animation-delay: 1.3s; }
 
-    @keyframes brisa {
+    @keyframes brisaSuave {
       0%, 100% {
         transform: translateY(0px) skewX(0deg);
       }
       50% {
-        transform: translateY(-16px) skewX(-10deg);
+        transform: translateY(-14px) skewX(-8deg);
       }
     }
 
-    @keyframes fondoBrisa {
-      0%, 100% { background-position: 0% 50%; }
-      50%      { background-position: 100% 50%; }
+    /* Capas de olas del mar en la parte inferior */
+    .mar {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 36vh;
+      overflow: hidden;
+      z-index: 2;
+    }
+
+    .ola {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 200%;
+      height: 100%;
+      background-repeat: repeat-x;
+      background-position: 0 bottom;
+      transform-origin: center bottom;
+    }
+
+    .ola-1 {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M0,60 C300,120 450,0 600,60 C750,120 900,0 1200,60 L1200,120 L0,120 Z' fill='rgba(0, 131, 143, 0.55)'/%3E%3C/svg%3E");
+      background-size: 50% 100%;
+      animation: moverOla 11s linear infinite;
+      z-index: 1;
+    }
+
+    .ola-2 {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M0,45 C250,0 450,110 600,55 C750,0 950,110 1200,45 L1200,120 L0,120 Z' fill='rgba(38, 198, 218, 0.65)'/%3E%3C/svg%3E");
+      background-size: 50% 88%;
+      animation: moverOlaInversa 8s linear infinite;
+      z-index: 2;
+    }
+
+    .ola-3 {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M0,70 C200,115 400,20 600,70 C800,120 1000,20 1200,70 L1200,120 L0,120 Z' fill='rgba(128, 222, 234, 0.85)'/%3E%3C/svg%3E");
+      background-size: 50% 72%;
+      animation: moverOla 6s linear infinite;
+      z-index: 3;
+    }
+
+    /* Líneas sutiles de brisa flotando */
+    .viento {
+      position: absolute;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+      border-radius: 50%;
+      z-index: 5;
+      animation: pasarViento 5s linear infinite;
+    }
+
+    .viento-1 { top: 22%; width: 180px; animation-duration: 4.5s; animation-delay: 0s; }
+    .viento-2 { top: 38%; width: 240px; animation-duration: 6s;   animation-delay: 1.8s; }
+    .viento-3 { top: 52%; width: 150px; animation-duration: 5.2s; animation-delay: 3.1s; }
+
+    @keyframes moverOla {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    @keyframes moverOlaInversa {
+      0%   { transform: translateX(-50%); }
+      100% { transform: translateX(0); }
+    }
+
+    @keyframes pasarViento {
+      0%   { left: -260px; opacity: 0; }
+      20%  { opacity: 1; }
+      80%  { opacity: 1; }
+      100% { left: 110%; opacity: 0; }
     }
   </style>
 </head>
 <body>
-  <div class="frase">
-    <span>D</span><span>I</span><span>C</span><span>I</span><span>E</span><span>M</span><span>B</span><span>R</span><span>E</span><span> </span><span>2</span><span>0</span><span>2</span><span>7</span>
+
+  <div class="viento viento-1"></div>
+  <div class="viento viento-2"></div>
+  <div class="viento viento-3"></div>
+
+  <div class="texto-contenedor">
+    <div class="frase">
+      <span>D</span><span>I</span><span>C</span><span>I</span><span>E</span><span>M</span><span>B</span><span>R</span><span>E</span><span> </span><span>2</span><span>0</span><span>2</span><span>7</span>
+    </div>
   </div>
-</body>
-</html>
