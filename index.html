@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Consulta Pública de Agremiados - FENACOTECV</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 20px;
+      background-color: #ffffff;
+      color: #222222;
+    }
+    h2 {
+      max-width: 960px;
+      margin: 0 auto 20px auto;
+      text-align: center;
+      font-weight: bold;
+      font-size: clamp(18px, 3vw, 28px);
+      line-height: 1.3;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+    .contenedor {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    .buscador {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 15px;
+    }
+    input {
+      flex: 1;
+      padding: 12px;
+      font-size: 16px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    button {
+      padding: 12px 24px;
+      font-size: 16px;
+      background-color: #0056b3;
+      color: #ffffff;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    button:hover {
+      background-color: #004494;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>CONSULTA PÚBLICA DE AGREMIADOS CERTIFICADOS, ACTIVOS Y AUTORIZADOS PARA EL EJERCICIO PROFESIONAL A NIVEL NACIONAL.</h2>
+
+  <div class="contenedor">
+    <div class="buscador">
+      <input id="campoBusqueda" type="text" placeholder="Ingrese N° de C.N.T.C. (ej. 30.075), Cédula o Nombre..." />
+      <button id="btnConsultar" type="button">Consultar</button>
+    </div>
+    <div id="resultadoConsulta"></div>
+  </div>
+
+  <script>
+    function decodificarFila(b64) {
+      var bin = atob(b64);
+      var bytes = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) {
+        bytes[i] = bin.charCodeAt(i);
+      }
+      return new TextDecoder('utf-8').decode(bytes);
+    }
+
+    var datosCodificados = [
+      "MzAuMDU3fFYtOS45NTQuOTcwfEZPUlNJIEdPTkvDgU5Sw4laLCBIdW1iZXJ0byBKb3PDqXwwNDEyLTcyMzE2MjN8aGZvcnNpY29udGFkb3JAZ21haWwuY29tfERUVEhPLiBDQVBBVEFMIC8gQ0FSQUNBU3xTb2x2ZW50ZQ==",
+      "MzAuMDU4fFYtNi4zMjYuNjI3fERVUVVFIFBJTk8sIExlb25hcmRvIFZsYWRpbWlyfDA0MTQtMjI2MjYyNHxkdXF1ZWxlbzEyQGdtYWlsLmNvbXxNaXJhbmRhfFNvbHZlbnRl",
+      "MzAuMDcxfFYtOS44NzguNDY2fE9TT1JJTyBVWkNBVEVHVUksIElyYW5kYSBFbWlsaWF8MDQxMi01ODY3NDY1fGVtaWxpYW9zbzY3QGdtYWlsLmNvbSwgb2ZpY2luYWNvbnRhYmxlMDkwQGdtYWlsLmNvbXxNSVJBTkRBIC8gR1VBUkVOQVN8VmVuY2htaWVudG8gUmVjaWVudGUgKDAp",
+      "MzAuMDcyfFYtMTQuMzQ5Ljc2NXxDT05UUkVSRVMgTEFOREFFVEEsIEVyaWthIE5hdGhhbHl8MDQxMi01NTgyMjc3fGtlaXZlcm9AZ21haWwuY29tfE1JUkFOREAgLyBMT1MgVEVRVUVTfEVuIE1PUkEgKDQp",
+      "MzAuMDczfFYtMTAuNjE0LjYwMXxCUkVUVCBHT01FWiwgRWR3aW4gTGVvbmFyZG98MDQxMi05MTItNDY0M3xlZHdpbmJyZXR0QHlhbmRleC5jb218RkFMQ8OTTiAvIFBVTlRPIEZJSk98U29sdmVudGU=",
+      "MzAuMDc0fFYtMTUuMTc3LjA1N3xCQVJSSU9TIENISVJJTk9TLCBNaWdkYWxpYSBBYmlnYWhpbHwwMjUxLTQ0NzI2NzEgLyAwNDE2LTUwMTMyOTl8Tm8gcmVnaXN0cmFkb3xMQVJBfE5vIGVzcGVjaWZpY2Fkbw==",
+      "MzAuMDc1fFYtMjYuNTgzLjU0NHxNRURJTkEgUkVBLCBKb3JnZSBBbGV4YW5kZXJ8MDQxMi0yNjA4Mzc4fHNvbHVjaW9uZXNpbnQuYW1AZ21haWwuY29tfFlBUkFDVVkgLyBVUkFDSElDSEV8VmVuY2htaWVudG8gUmVjaWVudGUgKDAp",
+      "MzAuMDc2fFYtMjcuOTA4LjMyM3xDT05BIFRPTklUTywgRW5kZXJzb24gSm9zw6l8MDQyNC0yMTQxMjI1fGUxbjJudEBnbWFpbC5jb218TWlyYW5kYSAvIExvcyBUZXF1ZXN8U29sdmVudGU=",
+      "MzAuMDc3fFYtNS4xMjIuMTAyfERJQVo=",
+      "MzAuMDc3fFYtNS4xMjIuMTAyfERJQVo="
+    ];
+
+    var btn = document.getElementById('btnConsultar');
+    var input = document.getElementById('campoBusqueda');
+    var res = document.getElementById('resultadoConsulta');
+
+    function mostrarAviso(texto, bg, color) {
+      res.innerHTML = '';
+      var p = document.createElement('p');
+      p.textContent = texto;
+      p.style.background = bg;
+      p.style.color = color;
+      p.style.padding = '12px';
+      p.style.borderRadius = '5px';
+      res.appendChild(p);
+    }
+
+    function ejecutarConsulta() {
+      var q = (input.value || '').toLowerCase().replace(/[.\-\s]/g, '');
+      if (q.length < 3) {
+        mostrarAviso('Escriba al menos 3 caracteres o dígitos.', '#fff3cd', '#856404');
+        return;
+      }
+
+      res.innerHTML = '';
+      var encontrados = 0;
+
+      for (var i = 0; i < datosCodificados.length; i++) {
+        var fila = decodificarFila(datosCodificados[i]);
+        var p = fila.split('|');
+        var c = ((p[0] || '') + (p[1] || '') + (p[2] || '')).toLowerCase().replace(/[.\-\s]/g, '');
+
+        if (c.indexOf(q) !== -1) {
+          encontrados++;
+          var est = p[6] || '';
+          var col = '#6c757d';
+          if (est.toLowerCase().indexOf('solvente') !== -1) col = '#28a745';
+          if (est.toLowerCase().indexOf('mora') !== -1) col = '#dc3545';
+          if (est.toLowerCase().indexOf('vencimiento') !== -1) col = '#d39e00';
+
+          var card = document.createElement('div');
+          card.style.border = '1px solid ' + col;
+          card.style.padding = '14px';
+          card.style.borderRadius = '6px';
+          card.style.marginBottom = '10px';
+          card.style.background = '#fafafa';
+
+          var nombre = document.createElement('div');
+          nombre.style.fontSize = '17px';
+          nombre.style.fontWeight = 'bold';
+          nombre.style.marginBottom = '6px';
+          nombre.textContent = p[2] || '';
+
+          var linea1 = document.createElement('div');
+          linea1.innerHTML = '<b>C.N.T.C. N°:</b> ' + (p[0] || '') + ' | <b>Cédula:</b> ' + (p[1] || '');
+
+          var linea2 = document.createElement('div');
+          linea2.innerHTML = '<b>Colegio:</b> ' + (p[5] || '');
+
+          var linea3 = document.createElement('div');
+          linea3.innerHTML = '<b>Tel:</b> ' + (p[3] || '') + ' | <b>Correo:</b> ' + (p[4] || '');
+
+          var linea4 = document.createElement('div');
+          linea4.style.marginTop = '8px';
+          linea4.innerHTML = '<b>Estatus:</b> <span style="background:' + col + ';color:#fff;padding:2px 8px;border-radius:4px;font-size:12px;">' + est + '</span>';
+
+          card.appendChild(nombre);
+          card.appendChild(linea1);
+          card.appendChild(linea2);
+          card.appendChild(linea3);
+          card.appendChild(linea4);
+          res.appendChild(card);
+        }
+      }
+
+      if (encontrados === 0) {
+        mostrarAviso('Sin resultados.', '#f8d7da', '#721c24');
+      }
+    }
+
+    btn.addEventListener('click', ejecutarConsulta);
+    input.addEventListener('keyup', function(e) {
+      if (e.key === 'Enter') ejecutarConsulta();
+    });
+  </script>
+</body>
+</html>
